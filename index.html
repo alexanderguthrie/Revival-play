@@ -3,13 +3,17 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity Web Player | Revival</title>
+    <title>Revival</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
   <!-- revival-fullwindow -->
     <style>html,body{margin:0;height:100%;overflow:hidden;background:#141a14}#unity-container{position:fixed!important;left:0!important;top:0!important;width:100%!important;height:100%!important;transform:none!important}#unity-fullscreen-container{width:100%!important;height:100%!important}#unity-canvas{width:100%!important;height:100%!important;display:block}#unity-footer{display:none!important}</style>
   </head>
   <body>
+    <!-- revival-loading -->
+    <style>#rv-load{position:fixed;left:0;top:0;width:100%;height:100%;z-index:50;background:#000;overflow:hidden;transition:opacity .3s}#rv-back{position:absolute;left:0;top:0;width:100%;height:100%;background:url(Loading/loading_base.jpg) center/cover no-repeat;filter:brightness(.32)}#rv-art{position:absolute;left:50%;top:50%;width:1672px;height:941px;transform-origin:0 0;background:url(Loading/loading_base.jpg) 0 0/100% 100% no-repeat}#rv-bar{position:absolute;overflow:hidden;left:430px;top:826px;height:52px;width:0}#rv-bar div{width:802px;height:52px;background:url(Loading/loading_bar.png) 0 0/802px 52px no-repeat}.rv-dot{position:absolute;top:790px;width:12px;height:20px;background:url(Loading/loading_dots.png) no-repeat;background-size:36px 20px;visibility:hidden}#unity-loading-container{display:none!important}</style>
+    <div id="rv-load"><div id="rv-back"></div><div id="rv-art"><div id="rv-bar"><div></div></div><div class="rv-dot" style="left:899px;background-position:-0px 0"></div><div class="rv-dot" style="left:911px;background-position:-12px 0"></div><div class="rv-dot" style="left:923px;background-position:-24px 0"></div></div></div>
+    <script>(function(){var W=1672,H=941,SW=1000,SH=900,X0=430,F0=438,F1=1224,SHARE=0.7;var box=document.getElementById('rv-load'),art=document.getElementById('rv-art'),bar=document.getElementById('rv-bar'),dots=box.querySelectorAll('.rv-dot');var real=0,shown=0,ready=false,gone=false,last=performance.now();function fit(){var w=window.innerWidth,h=window.innerHeight,c=Math.max(w/W,h/H),s=Math.min(c,w/SW,h/SH);art.style.transform='translate('+(-W*s/2)+'px,'+(-H*s/2)+'px) scale('+s+')';}function leave(){if(gone)return;gone=true;box.style.opacity='0';setTimeout(function(){if(box.parentNode)box.parentNode.removeChild(box);window.removeEventListener('resize',fit);},350);}function tick(now){if(gone)return;var dt=Math.min(0.1,(now-last)/1000);last=now;var target=real*SHARE;shown=shown<target?Math.min(target,shown+1.5*dt):target;bar.style.width=(F0-X0+shown*(F1-F0))+'px';var count=1+Math.floor(now/400)%3;for(var i=0;i<3;i++)dots[i].style.visibility=i<count?'visible':'hidden';if(ready&&shown>=SHARE-0.001){setTimeout(leave,250);ready=false;}requestAnimationFrame(tick);}window.revivalLoad=function(p){if(p>=2){real=1;ready=true;}else if(p>real)real=Math.min(1,p);};window.addEventListener('resize',fit);fit();requestAnimationFrame(tick);})();</script>
     <div id="unity-container" class="unity-desktop">
       <div id="unity-fullscreen-container">
         <canvas id="unity-canvas" width="960" height="600" tabindex="-1"></canvas>
@@ -128,14 +132,14 @@
         const loadingContainer = document.querySelector("#unity-loading-container");
         const progressBarFull = document.querySelector("#unity-progress-bar-full");
 
-        createUnityInstance(canvas, config, (progress) => {
+        createUnityInstance(canvas, config, (progress) => { if (window.revivalLoad) window.revivalLoad(progress);
           if (progress < 1) {
             loadingContainer.style.display = "block";
             progressBarFull.style.width = 100 * progress + "%";
           } else {
             loadingContainer.style.display = "none";
           }
-        }).then((unityInstance) => {
+        }).then((unityInstance) => { if (window.revivalLoad) window.revivalLoad(2);
                 document.querySelector("#unity-fullscreen-button").onclick = () => {
                   unityInstance.SetFullscreen(1);
                 };
