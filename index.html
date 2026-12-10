@@ -3,17 +3,17 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Revival</title>
+    <title>Dreamveil</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
   <!-- revival-fullwindow -->
-    <style>html,body{margin:0;height:100%;overflow:hidden;background:#141a14}#unity-container{position:fixed!important;left:0!important;top:0!important;width:100%!important;height:100%!important;transform:none!important}#unity-fullscreen-container{width:100%!important;height:100%!important}#unity-canvas{width:100%!important;height:100%!important;display:block}#unity-footer{display:none!important}</style>
+    <style>html,body{margin:0;height:100%;overflow:hidden;background:#0d0820}#unity-container{position:fixed!important;left:0!important;top:0!important;width:100%!important;height:100%!important;transform:none!important}#unity-fullscreen-container{width:100%!important;height:100%!important}#unity-canvas{width:100%!important;height:100%!important;display:block}#unity-footer{display:none!important}</style>
   </head>
   <body>
     <!-- revival-loading -->
-    <style>#rv-load{position:fixed;left:0;top:0;width:100%;height:100%;z-index:50;background:#000;overflow:hidden;transition:opacity .3s}#rv-back{position:absolute;left:0;top:0;width:100%;height:100%;background:url(Loading/loading_base.jpg) center/cover no-repeat;filter:brightness(.32)}#rv-art{position:absolute;left:50%;top:50%;width:1672px;height:941px;transform-origin:0 0;background:url(Loading/loading_base.jpg) 0 0/100% 100% no-repeat}#rv-bar{position:absolute;overflow:hidden;left:430px;top:826px;height:52px;width:0}#rv-bar div{width:802px;height:52px;background:url(Loading/loading_bar.png) 0 0/802px 416px no-repeat}#rv-spark{position:absolute;display:none;pointer-events:none;width:120px;height:120px;top:792px;background:url(Loading/loading_spark.png) 0 0/100% 100% no-repeat}.rv-dot{position:absolute;top:790px;width:12px;height:20px;background:url(Loading/loading_dots.png) no-repeat;background-size:36px 20px;visibility:hidden}#unity-loading-container{display:none!important}</style>
-    <div id="rv-load"><div id="rv-back"></div><div id="rv-art"><div id="rv-bar"><div></div></div><div id="rv-spark"></div><div class="rv-dot" style="left:899px;background-position:-0px 0"></div><div class="rv-dot" style="left:911px;background-position:-12px 0"></div><div class="rv-dot" style="left:923px;background-position:-24px 0"></div></div></div>
-    <script>(function(){var W=1672,H=941,SW=1000,SH=900,X0=430,F0=439,F1=1223,SHARE=0.7,BH=52,FR=8,FPS=12,SP=120;var box=document.getElementById('rv-load'),art=document.getElementById('rv-art'),bar=document.getElementById('rv-bar'),strip=bar.firstChild,spark=document.getElementById('rv-spark'),dots=box.querySelectorAll('.rv-dot');var real=0,shown=0,ready=false,gone=false,last=performance.now();function fit(){var w=window.innerWidth,h=window.innerHeight,c=Math.max(w/W,h/H),s=Math.min(c,w/SW,h/SH);art.style.transform='translate('+(-W*s/2)+'px,'+(-H*s/2)+'px) scale('+s+')';}function leave(){if(gone)return;gone=true;box.style.opacity='0';setTimeout(function(){if(box.parentNode)box.parentNode.removeChild(box);window.removeEventListener('resize',fit);},350);}function tick(now){if(gone)return;var dt=Math.min(0.1,(now-last)/1000);last=now;var target=real*SHARE;shown=shown<target?Math.min(target,shown+1.5*dt):target;var reach=F0+shown*(F1-F0);bar.style.width=(reach-X0)+'px';strip.style.backgroundPosition='0 '+(-BH*(Math.floor(now/1000*FPS)%FR))+'px';if(shown>0.004){var k=0.5+0.5*Math.sin(now/37)*Math.sin(now/61+1.3);spark.style.display='block';spark.style.left=(reach-SP/2)+'px';spark.style.opacity=0.65+0.35*k;spark.style.transform='scale('+(0.75+0.5*k)+')';}var count=1+Math.floor(now/400)%3;for(var i=0;i<3;i++)dots[i].style.visibility=i<count?'visible':'hidden';if(ready&&shown>=SHARE-0.001){setTimeout(leave,250);ready=false;}requestAnimationFrame(tick);}window.revivalLoad=function(p){if(p>=2){real=1;ready=true;}else if(p>real)real=Math.min(1,p);};window.addEventListener('resize',fit);fit();requestAnimationFrame(tick);})();</script>
+    <style>#rv-load{position:fixed;left:0;top:0;width:100%;height:100%;z-index:50;background:#000;overflow:hidden;transition:opacity .3s}#rv-back{position:absolute;left:0;top:0;width:100%;height:100%;background:url(Loading/loading_base.jpg) center/cover no-repeat;filter:brightness(.32)}#rv-art{position:absolute;left:50%;top:50%;width:1672px;height:941px;transform-origin:0 0;background:url(Loading/loading_base.jpg) 0 0/100% 100% no-repeat}#rv-bar{position:absolute;overflow:hidden;left:440px;top:812px;height:52px;width:0}#rv-bar div{width:792px;height:52px;background:url(Loading/loading_bar.png) 0 0/792px 416px no-repeat}#rv-spark{position:absolute;display:none;pointer-events:none;width:120px;height:120px;top:778px;background:url(Loading/loading_spark.png) 0 0/100% 100% no-repeat}.rv-dot{position:absolute;top:888px;width:13px;height:15px;background:url(Loading/loading_dots.png) no-repeat;background-size:39px 15px;visibility:hidden}#unity-loading-container{display:none!important}</style>
+    <div id="rv-load"><div id="rv-back"></div><div id="rv-art"><div id="rv-bar"><div></div></div><div id="rv-spark"></div><div class="rv-dot" style="left:920px;background-position:-0px 0"></div><div class="rv-dot" style="left:933px;background-position:-13px 0"></div><div class="rv-dot" style="left:946px;background-position:-26px 0"></div></div></div>
+    <script>(function(){var W=1672,H=941,SW=1000,SH=900,X0=440,F0=451,F1=1221,SHARE=0.7,BH=52,FR=8,FPS=12,SP=120;var box=document.getElementById('rv-load'),art=document.getElementById('rv-art'),bar=document.getElementById('rv-bar'),strip=bar.firstChild,spark=document.getElementById('rv-spark'),dots=box.querySelectorAll('.rv-dot');var real=0,shown=0,ready=false,gone=false,last=performance.now();function fit(){var w=window.innerWidth,h=window.innerHeight,c=Math.max(w/W,h/H),s=Math.min(c,w/SW,h/SH);art.style.transform='translate('+(-W*s/2)+'px,'+(-H*s/2)+'px) scale('+s+')';}function leave(){if(gone)return;gone=true;box.style.opacity='0';setTimeout(function(){if(box.parentNode)box.parentNode.removeChild(box);window.removeEventListener('resize',fit);},350);}function tick(now){if(gone)return;var dt=Math.min(0.1,(now-last)/1000);last=now;var target=real*SHARE;shown=shown<target?Math.min(target,shown+1.5*dt):target;var reach=F0+shown*(F1-F0);bar.style.width=(reach-X0)+'px';strip.style.backgroundPosition='0 '+(-BH*(Math.floor(now/1000*FPS)%FR))+'px';if(shown>0.004){var k=0.5+0.5*Math.sin(now/37)*Math.sin(now/61+1.3);spark.style.display='block';spark.style.left=(reach-SP/2)+'px';spark.style.opacity=0.65+0.35*k;spark.style.transform='scale('+(0.75+0.5*k)+')';}var count=1+Math.floor(now/400)%3;for(var i=0;i<3;i++)dots[i].style.visibility=i<count?'visible':'hidden';if(ready&&shown>=SHARE-0.001){setTimeout(leave,250);ready=false;}requestAnimationFrame(tick);}window.revivalLoad=function(p){if(p>=2){real=1;ready=true;}else if(p>real)real=Math.min(1,p);};window.addEventListener('resize',fit);fit();requestAnimationFrame(tick);})();</script>
     <div id="unity-container" class="unity-desktop">
       <div id="unity-fullscreen-container">
         <canvas id="unity-canvas" width="960" height="600" tabindex="-1"></canvas>
@@ -30,7 +30,7 @@
       <div id="unity-footer">
         <div id="unity-logo-title-footer"></div>
         <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">Revival</div>
+        <div id="unity-build-title">Dreamveil</div>
       </div>
     </div>
     <script>
@@ -77,7 +77,7 @@
         fullscreenElementID: "unity-fullscreen-container",
 
         companyName: "DefaultCompany",
-        productName: "Revival",
+        productName: "Dreamveil",
         productVersion: "0.13.0",
         showBanner: unityShowBanner,
         // errorHandler: function(err, url, line) {
