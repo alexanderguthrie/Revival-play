@@ -10,6 +10,7 @@ name: Publish web build to itch.io
 on:
   push:
     branches: ['itch-build/**']
+  workflow_dispatch:   # status only: reads the channel's builds on itch.io; uploads nothing
 
 permissions:
   contents: write   # only to delete the temporary itch-build branch afterwards
@@ -19,7 +20,22 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  status:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read the itch.io channel's builds
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: |
+          set -eu
+          curl -sSfL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -q butler.zip -d butler && chmod +x butler/butler
+          ./butler/butler status marchedcarrot/dreamveil:html5
+
   itch:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
