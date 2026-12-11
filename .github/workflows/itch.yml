@@ -1,0 +1,53 @@
+# Publishes a Dreamveil web build to the owner's itch.io page (owner's instruction, 2026-12-11: the web build no
+# longer fits GitHub Pages' 100 MB file limit). The build is attached as a .zip to a release of this repository;
+# publishing the release (or running this workflow by hand with its tag) unpacks it and pushes it with butler,
+# itch.io's own upload tool, to marchedcarrot/dreamveil, channel "html5". The page's visibility (draft or public)
+# is set by the owner on itch.io; this workflow never changes it. Needs the repository secret BUTLER_API_KEY.
+# Runs on a GitHub-hosted Linux machine: free for this public repository. No third-party actions.
+name: Publish web build to itch.io
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag whose .zip to publish (e.g. web-0.23.0-20261211-0914)
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: itch
+  cancel-in-progress: false
+
+jobs:
+  itch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Download the build from the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          set -eu
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p 'dreamveil-web-*.zip' -D release
+          mkdir site && unzip -q release/*.zip -d site
+          test -f site/index.html && test -f site/Build/WebGL.loader.js
+          cat site/version.txt
+      - name: Get butler (itch.io's upload tool)
+        run: |
+          set -eu
+          curl -sSfL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -q butler.zip -d butler && chmod +x butler/butler && ./butler/butler -V
+      - name: Push to itch.io
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          set -eu
+          if [ -z "${BUTLER_API_KEY}" ]; then echo "::error::The repository secret BUTLER_API_KEY is missing"; exit 1; fi
+          ./butler/butler push site marchedcarrot/dreamveil:html5 --userversion "${TAG#web-}"
+          ./butler/butler status marchedcarrot/dreamveil:html5
